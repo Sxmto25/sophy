@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Cart — Sophy Empire</title>
+<meta name="description" content="Review your cart and place your order with Sophy Empire via WhatsApp.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-top">
+    <div class="header-side left">
+      <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+      </nav>
+    </div>
+    <a href="index.html" class="logo">SOPHY EMPIRE</a>
+    <div class="header-side right">
+      <nav class="main-nav">
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <a href="cart.html" class="cart-link" aria-label="Cart">&#128717;<span class="cart-count" data-cart-count>0</span></a>
+      <button class="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu">
+  <button class="mobile-menu-close" aria-label="Close menu">&times;</button>
+  <a href="index.html">Home</a>
+  <a href="shop.html">Shop</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+  <a href="cart.html">Cart</a>
+</div>
+
+<header class="page-header">
+  <div class="container">
+    <span class="eyebrow">Checkout</span>
+    <h1>Your Cart</h1>
+    <p>Review your items, then send your order straight to us on WhatsApp — no payment gateway needed.</p>
+  </div>
+</header>
+
+<section>
+  <div class="container">
+    <div class="cart-layout">
+      <div>
+        <div id="cart-list"></div>
+        <div id="cart-empty" class="empty-cart" style="display:none;">
+          <p>Your cart is empty — let's fix that.</p>
+          <a href="shop.html" class="btn btn-dark">Start Shopping</a>
+        </div>
+      </div>
+
+      <div>
+        <div id="cart-summary" class="summary-card">
+          <h3 style="font-size:1.2rem;">Order Summary</h3>
+          <div class="summary-row"><span>Subtotal</span><span id="cart-subtotal">₦0.00</span></div>
+          <div class="summary-row"><span>Delivery</span><span>Calculated on WhatsApp</span></div>
+          <div class="summary-total"><span>Total</span><span id="cart-total">₦0.00</span></div>
+          <button id="whatsapp-order-btn" class="btn btn-whatsapp btn-block">&#128241; Order on WhatsApp</button>
+          <p style="font-size:.78rem; color:var(--text-soft); margin-top:.9rem; text-align:center;">
+            We'll confirm availability, delivery cost and payment details directly in chat.
+          </p>
+        </div>
+
+        <div class="tracker-card">
+          <h4 style="margin-bottom:.6rem;">Track Your Order</h4>
+          <form class="tracker-form">
+            <input type="text" placeholder="e.g. SE-1001" aria-label="Order number">
+            <button type="submit" class="btn btn-sm btn-dark">Track</button>
+          </form>
+          <p class="tracker-result"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">SOPHY EMPIRE</a>
+        <p>Beautifully bold essentials to help you build your soft life. Dresses, jewelry, bags and beauty — made to feel like main character energy.</p>
+        <div class="social-row">
+          <a href="https://www.tiktok.com/@1sophy8" aria-label="TikTok">TT</a>
+          <a href="https://wa.me/2347047268354" aria-label="WhatsApp">WA</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="about.html">About</a>
+        <a href="cart.html">Cart</a>
+      </div>
+      <div class="footer-col">
+        <h4>Customer Service</h4>
+        <a href="contact.html">Contact Us</a>
+        <a href="cart.html">Shipping Info</a>
+        <a href="contact.html">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="tel:+2347047268354">&#128222; +234 704 726 8354</a>
+        <a href="mailto:austinenmesoma1@gmail.com">&#9993; austinenmesoma1@gmail.com</a>
+        <a href="#">&#128205; Badagry, Lagos State</a>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 Sophy Empire. Build Your Soft Life. All Rights Reserved.</div>
+  </div>
+</footer>
+
+<a href="https://wa.me/2347047268354" class="whatsapp-float" aria-label="Chat on WhatsApp" target="_blank">&#128241;</a>
+<button class="back-to-top" aria-label="Back to top">&#8593;</button>
+
+<script src="script.js"></script>
+</body>
+</html>

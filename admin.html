@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — Sophy Empire</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="admin-lock" id="admin-lock">
+  <div class="admin-lock-box">
+    <h2>Admin Access</h2>
+    <p>Enter the admin password to manage products.</p>
+    <input type="password" id="admin-password-input" placeholder="Password">
+    <p class="admin-lock-error" id="admin-lock-error"></p>
+    <button class="btn btn-dark btn-block" id="admin-unlock-btn">Unlock</button>
+  </div>
+</div>
+
+<div class="admin-wrap" id="admin-wrap">
+  <div class="admin-header">
+    <h1>Product Manager</h1>
+    <span class="admin-status" id="backend-status">Checking connection...</span>
+  </div>
+
+  <div class="admin-card">
+    <h3 id="form-title">Add New Product</h3>
+    <form id="product-form">
+      <input type="hidden" id="product-id">
+      <div class="admin-form-grid">
+        <div class="form-field">
+          <label for="p-name">Product Name</label>
+          <input type="text" id="p-name" placeholder="e.g. Rosé Wrap Dress" required>
+        </div>
+        <div class="form-field">
+          <label for="p-category">Category</label>
+          <select id="p-category" required>
+            <option value="DRESSES">DRESSES</option>
+            <option value="JEWELLERY">JEWELLERY</option>
+            <option value="SHOES">SHOES</option>
+            <option value="BAGS">BAGS</option>
+            <option value="PERFUME">PERFUME</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="p-price">Price (₦)</label>
+          <input type="number" id="p-price" min="0" step="1" placeholder="45000" required>
+        </div>
+        <div class="form-field">
+          <label for="p-saleprice">Sale Price (₦) — optional</label>
+          <input type="number" id="p-saleprice" min="0" step="1" placeholder="Leave blank if not on sale">
+        </div>
+        <div class="form-field">
+          <label for="p-stock">Stock Quantity</label>
+          <input type="number" id="p-stock" min="0" step="1" placeholder="10" required>
+        </div>
+        <div class="form-field">
+          <label for="p-rating">Rating (0–5)</label>
+          <input type="number" id="p-rating" min="0" max="5" step="0.5" placeholder="4.5">
+        </div>
+        <div class="form-field full">
+          <label for="p-image">Image path or URL</label>
+          <input type="text" id="p-image" placeholder="images/products/dress-rose-wrap.jpg" required>
+        </div>
+        <div class="form-field full">
+          <label for="p-description">Description</label>
+          <textarea id="p-description" rows="3" placeholder="A short product description customers will see."></textarea>
+        </div>
+      </div>
+      <div style="display:flex; gap:.8rem; margin-top:1rem;">
+        <button type="submit" class="btn btn-dark" id="form-submit-btn">Add Product</button>
+        <button type="button" class="btn btn-outline" id="form-cancel-btn" style="display:none;">Cancel Edit</button>
+      </div>
+      <p class="admin-msg" id="form-msg"></p>
+    </form>
+  </div>
+
+  <div class="admin-card">
+    <h3>Current Products</h3>
+    <div style="overflow-x:auto;">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Photo</th>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="admin-product-list">
+          <tr><td colspan="6" style="text-align:center; padding:2rem; color:var(--text-soft);">Loading products...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+// Same backend URL as the main site — change to your Railway URL once deployed.
+const ADMIN_CONFIG = {
+  BACKEND_URL: 'http://localhost:8080',
+  // Change this to your own password before handing the site off.
+  ADMIN_PASSWORD: 'sophyadmin2026'
+};
+
+/* ---------- Password lock ---------- */
+const lockScreen = document.getElementById('admin-lock');
+const adminWrap = document.getElementById('admin-wrap');
+const passwordInput = document.getElementById('admin-password-input');
+const lockError = document.getElementById('admin-lock-error');
+
+function tryUnlock() {
+  if (passwordInput.value === ADMIN_CONFIG.ADMIN_PASSWORD) {
+    sessionStorage.setItem('sophy_admin_unlocked', 'true');
+    lockScreen.style.display = 'none';
+    adminWrap.classList.add('is-unlocked');
+    initAdmin();
+  } else {
+    lockError.textContent = 'Incorrect password.';
+  }
+}
+document.getElementById('admin-unlock-btn').addEventListener('click', tryUnlock);
+passwordInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') tryUnlock(); });
+
+// Stay unlocked for the rest of this browser tab session (cleared when tab closes)
+if (sessionStorage.getItem('sophy_admin_unlocked') === 'true') {
+  lockScreen.style.display = 'none';
+  adminWrap.classList.add('is-unlocked');
+  initAdmin();
+}
+
+/* ---------- Admin logic ---------- */
+function initAdmin() {
+  checkBackendStatus();
+  loadProductList();
+
+  const form = document.getElementById('product-form');
+  const cancelBtn = document.getElementById('form-cancel-btn');
+
+  form.addEventListener('submit', handleFormSubmit);
+  cancelBtn.addEventListener('click', resetForm);
+}
+
+async function checkBackendStatus() {
+  const statusEl = document.getElementById('backend-status');
+  try {
+    const res = await fetch(`${ADMIN_CONFIG.BACKEND_URL}/api/products`);
+    if (!res.ok) throw new Error();
+    statusEl.textContent = 'Connected to backend';
+    statusEl.className = 'admin-status online';
+  } catch {
+    statusEl.textContent = 'Backend not reachable — is it running?';
+    statusEl.className = 'admin-status offline';
+  }
+}
+
+async function loadProductList() {
+  const listEl = document.getElementById('admin-product-list');
+  try {
+    const res = await fetch(`${ADMIN_CONFIG.BACKEND_URL}/api/products`);
+    const products = await res.json();
+
+    if (!products.length) {
+      listEl.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:2rem; color:var(--text-soft);">No products yet — add your first one above.</td></tr>';
+      return;
+    }
+
+    listEl.innerHTML = products.map(p => `
+      <tr>
+        <td><img src="${p.imageUrl}" alt="${p.name}" onerror="this.style.opacity=0.3"></td>
+        <td>${p.name}</td>
+        <td>${p.category}</td>
+        <td>₦${Number(p.price).toLocaleString()}${p.salePrice ? `<br><span style="color:var(--hotpink-deep);">Sale: ₦${Number(p.salePrice).toLocaleString()}</span>` : ''}</td>
+        <td>${p.stockQuantity > 0 ? p.stockQuantity : '<span class="admin-badge-out">Out of Stock</span>'}</td>
+        <td>
+          <div class="admin-actions">
+            <button class="admin-btn edit" data-edit-id="${p.id}">Edit</button>
+            ${p.stockQuantity > 0
+              ? `<button class="admin-btn stock-out" data-outofstock-id="${p.id}">Mark Out</button>`
+              : `<button class="admin-btn stock-in" data-instock-id="${p.id}">Mark In Stock</button>`}
+            <button class="admin-btn delete" data-delete-id="${p.id}">Delete</button>
+          </div>
+        </td>
+      </tr>
+    `).join('');
+
+    // Wire up buttons
+    listEl.querySelectorAll('[data-edit-id]').forEach(btn => {
+      btn.addEventListener('click', () => editProduct(products.find(p => p.id == btn.dataset.editId)));
+    });
+    listEl.querySelectorAll('[data-delete-id]').forEach(btn => {
+      btn.addEventListener('click', () => deleteProduct(btn.dataset.deleteId));
+    });
+    listEl.querySelectorAll('[data-outofstock-id]').forEach(btn => {
+      btn.addEventListener('click', () => setStock(products.find(p => p.id == btn.dataset.outofstockId), 0));
+    });
+    listEl.querySelectorAll('[data-instock-id]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const qty = prompt('How many units back in stock?', '10');
+        if (qty === null) return;
+        setStock(products.find(p => p.id == btn.dataset.instockId), parseInt(qty, 10) || 10);
+      });
+    });
+
+  } catch (err) {
+    listEl.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:2rem; color:#c0392b;">Could not load products — check that the backend is running.</td></tr>';
+  }
+}
+
+function editProduct(product) {
+  document.getElementById('form-title').textContent = `Editing: ${product.name}`;
+  document.getElementById('product-id').value = product.id;
+  document.getElementById('p-name').value = product.name;
+  document.getElementById('p-category').value = product.category;
+  document.getElementById('p-price').value = product.price;
+  document.getElementById('p-saleprice').value = product.salePrice || '';
+  document.getElementById('p-stock').value = product.stockQuantity;
+  document.getElementById('p-rating').value = product.rating || '';
+  document.getElementById('p-image').value = product.imageUrl;
+  document.getElementById('p-description').value = product.description || '';
+  document.getElementById('form-submit-btn').textContent = 'Save Changes';
+  document.getElementById('form-cancel-btn').style.display = '';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function resetForm() {
+  document.getElementById('product-form').reset();
+  document.getElementById('product-id').value = '';
+  document.getElementById('form-title').textContent = 'Add New Product';
+  document.getElementById('form-submit-btn').textContent = 'Add Product';
+  document.getElementById('form-cancel-btn').style.display = 'none';
+}
+
+async function handleFormSubmit(e) {
+  e.preventDefault();
+  const id = document.getElementById('product-id').value;
+  const msgEl = document.getElementById('form-msg');
+
+  const payload = {
+    name: document.getElementById('p-name').value.trim(),
+    category: document.getElementById('p-category').value,
+    price: parseFloat(document.getElementById('p-price').value),
+    salePrice: document.getElementById('p-saleprice').value ? parseFloat(document.getElementById('p-saleprice').value) : null,
+    stockQuantity: parseInt(document.getElementById('p-stock').value, 10),
+    rating: document.getElementById('p-rating').value ? parseFloat(document.getElementById('p-rating').value) : 0,
+    imageUrl: document.getElementById('p-image').value.trim(),
+    description: document.getElementById('p-description').value.trim()
+  };
+
+  try {
+    const res = await fetch(
+      id ? `${ADMIN_CONFIG.BACKEND_URL}/api/products/${id}` : `${ADMIN_CONFIG.BACKEND_URL}/api/products`,
+      {
+        method: id ? 'PUT' : 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      }
+    );
+    if (!res.ok) throw new Error('Request failed');
+
+    msgEl.textContent = id ? 'Product updated successfully.' : 'Product added successfully.';
+    msgEl.className = 'admin-msg success';
+    resetForm();
+    loadProductList();
+  } catch (err) {
+    msgEl.textContent = 'Something went wrong — check the backend is running and try again.';
+    msgEl.className = 'admin-msg error';
+  }
+}
+
+async function deleteProduct(id) {
+  if (!confirm('Delete this product? This cannot be undone.')) return;
+  try {
+    const res = await fetch(`${ADMIN_CONFIG.BACKEND_URL}/api/products/${id}`, { method: 'DELETE' });
+    if (!res.ok) throw new Error();
+    loadProductList();
+  } catch {
+    alert('Could not delete this product — check the backend is running.');
+  }
+}
+
+async function setStock(product, newQty) {
+  try {
+    const res = await fetch(`${ADMIN_CONFIG.BACKEND_URL}/api/products/${product.id}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...product, stockQuantity: newQty })
+    });
+    if (!res.ok) throw new Error();
+    loadProductList();
+  } catch {
+    alert('Could not update stock — check the backend is running.');
+  }
+}
+</script>
+
+</body>
+</html>

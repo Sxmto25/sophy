@@ -1,0 +1,156 @@
+[
+  {
+    "id": "p1",
+    "name": "Ros\u00e9 Wrap Dress",
+    "category": "Dresses",
+    "price": 138000,
+    "salePrice": 102000,
+    "rating": 4.5,
+    "stockQuantity": 10,
+    "imageUrl": "assets/images/Dress.jpg",
+    "description": "A soft satin wrap dress in blush pink, cut to flatter every silhouette. Fully lined with an adjustable waist tie."
+  },
+  {
+    "id": "p2",
+    "name": "Blush Bodycon Dress",
+    "category": "Dresses",
+    "price": 81000,
+    "salePrice": null,
+    "rating": 5,
+    "stockQuantity": 10,
+    "imageUrl": "images/products/dress-blush-bodycon.jpg",
+    "description": "A figure-hugging bodycon dress in soft pink stretch fabric, perfect for date night or a girls' night out."
+  },
+  {
+    "id": "p3",
+    "name": "Gold Hoop Earrings",
+    "category": "Jewelry",
+    "price": 45000,
+    "salePrice": 33000,
+    "rating": 4.5,
+    "stockQuantity": 10,
+    "imageUrl": "images/products/jewelry-gold-hoops.jpg",
+    "description": "Lightweight 18k gold-plated hoops that go with absolutely everything in your rotation."
+  },
+  {
+    "id": "p4",
+    "name": "Pearl Layer Necklace",
+    "category": "Jewelry",
+    "price": 42000,
+    "salePrice": null,
+    "rating": 4,
+    "stockQuantity": 10,
+    "imageUrl": "images/products/jewelry-pearl-necklace.jpg",
+    "description": "A delicate layered necklace with freshwater pearl accents. Hypoallergenic and tarnish-resistant."
+  },
+  {
+    "id": "p5",
+    "name": "Pink Quilted Tote",
+    "category": "Bags",
+    "price": 180000,
+    "salePrice": 133500,
+    "rating": 5,
+    "stockQuantity": 10,
+    "imageUrl": "images/products/bag-pink-quilted-tote.jpg",
+    "description": "A structured quilted tote in soft pink faux leather, with gold-tone hardware and a detachable strap."
+  },
+  {
+    "id": "p6",
+    "name": "Mini Chain Shoulder Bag",
+    "category": "Bags",
+    "price": 69000,
+    "salePrice": null,
+    "rating": 4.5,
+    "stockQuantity": 10,
+    "imageUrl": "images/products/bag-mini-chain.jpg",
+    "description": "Compact enough for a night out, roomy enough for the essentials. Gold chain strap included."
+  },
+  {
+    "id": "p7",
+    "name": "Soft Glow Lip Oil",
+    "category": "Perfume",
+    "price": 27000,
+    "salePrice": null,
+    "rating": 5,
+    "stockQuantity": 10,
+    "imageUrl": "images/products/beauty-lip-oil.jpg",
+    "description": "A high-shine, non-sticky lip oil with a sheer pink tint and a hint of vanilla."
+  },
+  {
+    "id": "p8",
+    "name": "Rose Gold Highlighter",
+    "category": "Perfume",
+    "price": 48000,
+    "salePrice": 36000,
+    "rating": 4.5,
+    "stockQuantity": 10,
+    "imageUrl": "images/products/beauty-highlighter.jpg",
+    "description": "A buildable, blendable highlighter for that soft-life glass-skin glow."
+  },
+  {
+    "id": "p9",
+    "name": "Satin Slip Midi Dress",
+    "category": "Dresses",
+    "price": 108000,
+    "salePrice": null,
+    "rating": 4.5,
+    "stockQuantity": 10,
+    "imageUrl": "images/products/dress-satin-slip-midi.jpg",
+    "description": "A bias-cut satin slip dress that moves beautifully \u2014 dress it up or down."
+  },
+  {
+    "id": "p10",
+    "name": "Crystal Drop Earrings",
+    "category": "Jewelry",
+    "price": 39000,
+    "salePrice": null,
+    "rating": 4,
+    "stockQuantity": 10,
+    "imageUrl": "images/products/jewelry-crystal-drops.jpg",
+    "description": "Statement crystal drop earrings that catch the light from every angle."
+  },
+  {
+    "id": "p11",
+    "name": "Structured Top-Handle Bag",
+    "category": "Bags",
+    "price": 195000,
+    "salePrice": 142500,
+    "rating": 5,
+    "stockQuantity": 10,
+    "imageUrl": "images/products/bag-structured-top-handle.jpg",
+    "description": "A boxy top-handle bag with a detachable crossbody strap \u2014 the kind of piece that finishes an outfit."
+  },
+  {
+    "id": "p12",
+    "name": "Silk Hair Wrap Set",
+    "category": "Perfume",
+    "price": 30000,
+    "salePrice": null,
+    "rating": 4.5,
+    "stockQuantity": 10,
+    "imageUrl": "images/products/beauty-silk-hair-wrap.jpg",
+    "description": "A set of 3 pure mulberry silk scrunchies and a matching hair wrap, gentle on hair of every texture."
+  },
+  {
+    "id": "p13",
+    "name": "Rose Strap Heels",
+    "category": "Shoes",
+    "price": 87000,
+    "salePrice": null,
+    "rating": 4.5,
+    "stockQuantity": 10,
+    "imageUrl": "images/products/shoes-rose-strap-heels.jpg",
+    "description": "Ankle-strap block heels in soft pink faux suede \u2014 comfortable enough for a full night out."
+  },
+  {
+    "id": "p14",
+    "name": "Pearl Buckle Flats",
+    "category": "Shoes",
+    "price": 82500,
+    "salePrice": 63000,
+    "rating": 4,
+    "stockQuantity": 10,
+    "imageUrl": "images/products/shoes-pearl-buckle-flats.jpg",
+    "description": "Classic ballet flats finished with a pearl buckle detail, for everyday soft-life comfort."
+  }
+]
